@@ -1,0 +1,48 @@
+/* Elemental Alchemy - styling HUD, modal Buku Alkimia, dan layout kanvas. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #05050a;
+  overflow: hidden; /* tanpa scrollbar, juga saat fullscreen */
+}
+body { cursor: crosshair; }
+#wrap {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Letterbox/pillarbox hitam polos: canvas tetap rasio 16:9 di tengah. */
+  width: 100vw;
+  height: 100vh;
+  background: #05050a;
+}
+/* Saat fullscreen: penuhi layar, tetap center, tanpa distorsi. */
+#wrap:fullscreen,
+#wrap:-webkit-full-screen {
+  width: 100vw;
+  height: 100vh;
+  padding: 0;
+  margin: 0;
+  inset: 0;
+}
+canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  display: block;
+  background: #07070d;
+  box-shadow: 0 0 0 2px #1a1a2a, 0 0 70px rgba(90, 130, 210, .18);
+  max-width: 100vw;
+  max-height: 100vh;
+  /* Kontrol sentuh: browser HP tidak scroll/zoom/selection saat main. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+html, body {
+  overscroll-behavior: none;
+  touch-action: none;
+}
